@@ -73,12 +73,6 @@ header.scrolled{background:rgba(1,26,51,.95);backdrop-filter:blur(18px);-webkit-
 .hero h1 #hdot{display:inline-block;transform-origin:50% 85%;will-change:opacity,transform}
 .hero .sub{color:var(--mute);font-size:1.02rem;max-width:58ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:6px}
-.readout{display:none!important}
-.gl-run .readout{display:grid!important}
-.readout{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(7vh + 4px);font-family:var(--f-m);font-size:.66rem;letter-spacing:.08em;color:var(--dim);display:grid;gap:6px;text-align:right;font-variant-numeric:tabular-nums}
-.readout b{color:var(--ice);font-weight:400}
-.readout .bar{height:1px;background:var(--line-2);position:relative;overflow:hidden}
-.readout .bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--coral)}
 .cue{position:absolute;left:50%;bottom:28px;width:1px;height:44px;background:var(--line);overflow:hidden}
 .cue::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--ice);animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes cue{to{top:100%}}
@@ -213,7 +207,6 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
   .secs{grid-template-columns:minmax(0,1fr)}
   .sct,.sct+.sct{padding:24px 0;border-left:0;border-top:1px solid var(--line)}
   .sct:first-child{border-top:0}
-  .readout{display:none}
   .hero::before{background:linear-gradient(0deg,rgba(1,26,51,.97) 0%,rgba(1,26,51,.78) 24%,transparent 42%)}
   .hero .sub{font-size:.96rem}
 }
@@ -249,7 +242,6 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
     <p class="sub rv0" data-en="End-to-end industrial automation, control and OT reliability. Brand-independent, serving industry in Morocco.">Automatisation industrielle, contrôle et fiabilité OT de bout en bout. Indépendants des constructeurs, au service de l’industrie au Maroc.</p>
     <div class="cta rv0"><a class="lnk" href="#areas" data-en="Explore the five areas">Découvrir les cinq pôles</a></div>
   </div>
-  <div class="readout" aria-hidden="true"><span>AM-R6 · <span data-en="TRACE">TRACÉ</span> <b id="rp">000</b>% · <b id="rs">—</b></span><span>X <b id="rx">+0.000</b> · Y <b id="ry">+0.000</b> · Z <b id="rz">+0.000</b></span><div class="bar"><span id="rbar"></span></div></div>
 </section>
 
 <section class="sec solid manifesto"><div class="wrap">
@@ -575,7 +567,6 @@ function initGL(){
   if(!HL.fit||Math.abs(avail-HL.fit.avail)>10)fitHeadline(avail);const f=HL.fit;
   BL.style.transform=`translate3d(${(cx-half-gap-f.wL).toFixed(1)}px,${(cy-f.hL/2).toFixed(1)}px,0)`;
   BR.style.transform=`translate3d(${(cx+half+gap).toFixed(1)}px,${(cy-f.hR/2).toFixed(1)}px,0)`}
- const rx=$('#rx'),ry=$('#ry'),rz=$('#rz'),rp=$('#rp'),rbar=$('#rbar'),rs=$('#rs');let ui=0;
  const fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3);
  const clock=new THREE.Clock();
  (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
@@ -583,8 +574,7 @@ function initGL(){
   frames++;if(!started){started=true;H1.classList.add('tracked');document.body.classList.add('gl-run')}
   target(dt);solve(T);setDraw(prog);
   if(HL.live){const n=PH[ph][0],k=pt/PH[ph][1];if(n==='clear')HL.first=false;
-   const fade=n==='clear'?easeIO(k):(n==='approach'?1:0);paintHeadline(n==='draw'?prog:(n==='approach'?0:1.2),fade,node.scale.x>.002?node.scale.x:0);
-   const W=lang==='en'?['UNCERTAINTY','CONTROL']:['URGENCE','MAÎTRISE'];rs.textContent=(n==='draw'&&prog<uPeak)||n==='approach'?W[0]:W[1];rs.style.color=rs.textContent===W[1]?'var(--coral)':''}
+   const fade=n==='clear'?easeIO(k):(n==='approach'?1:0);paintHeadline(n==='draw'?prog:(n==='approach'?0:1.2),fade,node.scale.x>.002?node.scale.x:0)}
   robot.updateMatrixWorld(true);tip.getWorldPosition(tmp);
   pen.position.copy(tmp);tipLight.position.copy(tmp);
   const drawing=PH[ph][0]==='draw'&&!RM;pen.material.opacity=drawing?1:.35;tipLight.intensity=drawing?1.8:.5;
@@ -594,7 +584,6 @@ function initGL(){
   cam.position.set(cl.x+dx*Math.cos(a)-dz*Math.sin(a),cp.y-my*.5,cl.z+dx*Math.sin(a)+dz*Math.cos(a));cam.lookAt(cl);
   if(preset==='hero'||scrollY<innerHeight)layoutHeadline();
   renderer.render(scene,cam);
-  ui+=dt;if(ui>.08){ui=0;rx.textContent=fmt(T.x);ry.textContent=fmt(T.y);rz.textContent=fmt(T.z);const pc=Math.round(prog*100);rp.textContent=String(pc).padStart(3,'0');rbar.style.width=pc+'%'}
  })();
  if(!RM){HL.live=true;paintHeadline(0,0,0)}
  // watchdog: if the browser never ticks animation frames (screenshot tools, frozen tabs), show the static version
