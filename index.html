@@ -14,7 +14,7 @@
 <style>
 /* Layout: one dark product stage. A graphite arm draws the brand signature in light (hero + closing); everything between is quiet type on hairlines */
 :root{
-  --bg:#011a33; --bg-2:#01203d; --ice:#F0F6F8; --mute:#93a9bc; --dim:#5f7a92;
+  --bg:#011a33; --bg-2:#01203d; --ice:#F0F6F8; --mute:#aabdcd; --dim:#8099b0;
   --line:rgba(240,246,248,.09); --line-2:rgba(240,246,248,.18); --coral:#FD5B4A;
   --f-d:"Montserrat",system-ui,sans-serif; --f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -40,7 +40,7 @@ section.solid{background:var(--bg)}
 
 /* header */
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(1,26,51,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
+header.scrolled{background:rgba(1,26,51,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
 .nav{display:flex;align-items:center;gap:36px;height:76px}
 .nav .logo img{height:36px;width:auto;display:block}
 .nav nav{display:flex;gap:30px;margin-left:auto}
@@ -61,7 +61,7 @@ header.scrolled{background:rgba(1,26,51,.78);backdrop-filter:blur(18px);-webkit-
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,26,51,.92) 0%,rgba(1,26,51,.45) 17%,transparent 32%);pointer-events:none}
 .hero-foot{position:relative;display:grid;justify-items:center;gap:22px;text-align:center;width:100%}
 .hero-foot .cta{justify-content:center}
-#heroT{position:absolute;inset:0;margin:0;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:min(24vw,340px);padding:0 24px 16vh}
+#heroT{position:absolute;inset:0;margin:0;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:0 .28em;flex-wrap:wrap;padding:0 24px 16vh}
 #heroT .hl{font-family:var(--f-d);font-weight:600;font-size:clamp(1.9rem,5.2vw,4.8rem);letter-spacing:-.045em;line-height:1}
 #heroT .hl-l{text-align:right}
 #heroT .hl-r{text-align:left}
@@ -73,6 +73,8 @@ header.scrolled{background:rgba(1,26,51,.78);backdrop-filter:blur(18px);-webkit-
 .hero h1 #hdot{display:inline-block;transform-origin:50% 85%;will-change:opacity,transform}
 .hero .sub{color:var(--mute);font-size:1.02rem;max-width:58ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:6px}
+.readout{display:none!important}
+.gl-run .readout{display:grid!important}
 .readout{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(7vh + 4px);font-family:var(--f-m);font-size:.66rem;letter-spacing:.08em;color:var(--dim);display:grid;gap:6px;text-align:right;font-variant-numeric:tabular-nums}
 .readout b{color:var(--ice);font-weight:400}
 .readout .bar{height:1px;background:var(--line-2);position:relative;overflow:hidden}
@@ -81,13 +83,13 @@ header.scrolled{background:rgba(1,26,51,.78);backdrop-filter:blur(18px);-webkit-
 .cue::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--ice);animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes cue{to{top:100%}}
 .fallback{display:block;position:absolute;left:50%;top:11%;transform:translateX(-50%);width:min(70vw,560px)}
-.js .fallback{display:none}
+.js .gl-run .fallback{display:none}
 .js .no-gl .fallback{display:block}
 .fallback path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:drawsig 4s cubic-bezier(.6,0,.2,1) .3s forwards}
 @keyframes drawsig{to{stroke-dashoffset:0}}
 
 /* sections */
-.sec{padding-block:clamp(110px,16vh,190px)}
+.sec{padding-block:clamp(80px,11vh,132px)}
 .manifesto .big{font-family:var(--f-d);font-weight:500;font-size:clamp(1.65rem,3.5vw,3.05rem);line-height:1.22;letter-spacing:-.025em;max-width:30ch;margin-top:34px}
 .manifesto .big .w{transition:color .3s}
 .manifesto .sig{display:flex;gap:56px;flex-wrap:wrap;margin-top:56px;color:var(--mute);font-size:.95rem}
@@ -169,7 +171,9 @@ header.scrolled{background:rgba(1,26,51,.78);backdrop-filter:blur(18px);-webkit-
 form{display:grid;gap:30px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
 label{display:grid;gap:8px;font-family:var(--f-m);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-input,select,textarea{font:inherit;font-family:var(--f-b);font-weight:300;font-size:1.02rem;letter-spacing:0;text-transform:none;color:var(--ice);background:transparent;border:0;border-bottom:1px solid var(--line-2);border-radius:0;padding:10px 0 12px;width:100%;transition:border-color .3s}
+input,select,textarea{font:inherit;font-family:var(--f-b);font-weight:300;font-size:1.02rem;letter-spacing:0;text-transform:none;color:var(--ice);background:rgba(240,246,248,.04);border:1px solid var(--line);border-bottom-color:var(--line-2);border-radius:8px;padding:12px 14px;width:100%;transition:border-color .3s,background .3s}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:hover,select:hover,textarea:hover{background:rgba(240,246,248,.06)}
 select option{background:var(--bg)}
 input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--coral)}
 textarea{min-height:96px;resize:vertical}
@@ -179,7 +183,7 @@ textarea{min-height:96px;resize:vertical}
 .ghost{all:unset;cursor:pointer;font-family:var(--f-m);font-size:.72rem;letter-spacing:.1em;color:var(--ice);border-bottom:1px solid var(--line-2);padding-bottom:4px;margin-right:22px}
 
 /* closing */
-.closing{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-end;padding-block:120px 70px;text-align:center}
+.closing{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:flex-end;padding-block:100px 56px;text-align:center}
 .closing::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,26,51,.95) 0%,transparent 45%),linear-gradient(180deg,var(--bg) 0%,transparent 22%);pointer-events:none}
 .closing .wrap{position:relative;width:100%;display:grid;justify-items:center;gap:22px}
 .closing h2{font-weight:600;font-size:clamp(2.4rem,6.4vw,5.6rem);letter-spacing:-.045em;line-height:.98}
@@ -214,7 +218,6 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
   .hero .sub{font-size:.96rem}
 }
 @media (max-width:560px){
-  #heroT{gap:10vw}
   .nav .btn{display:none}
   .nav .logo img{height:30px}
   .row2{grid-template-columns:minmax(0,1fr)}
@@ -321,14 +324,14 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
     <div class="how">
       <div><b>01</b><span data-en="Discovery call & site walkdown">Appel découverte & visite de site</span></div>
       <div><b>02</b><span data-en="Technical & commercial proposal">Proposition technique & commerciale</span></div>
-      <div><b>03</b><span data-en="Kick-off & stabilisation">Lancement & stabilisation</span></div>
+      <div><b>03</b><span data-en="Kickoff & stabilization">Lancement & stabilisation</span></div>
     </div>
-    <div class="coords"><span>E-MAIL · <span class="ph">[email@…]</span></span><span data-en="HEAD OFFICE · <span class='ph'>[City], Morocco</span>">SIÈGE · <span class="ph">[Ville], Maroc</span></span></div>
+    <div class="coords"><span><span data-en="EMAIL">E-MAIL</span> · <span class="ph">[email@…]</span></span><span data-en="HEAD OFFICE · <span class='ph'>[City], Morocco</span>">SIÈGE · <span class="ph">[Ville], Maroc</span></span></div>
   </div>
   <div id="formBox"><form id="quote" novalidate>
-    <div class="row2"><label for="f-name"><span data-en="Full name">Nom et prénom</span><input id="f-name" name="name" autocomplete="name"></label><label for="f-co"><span data-en="Company">Société</span><input id="f-co" name="company" autocomplete="organization"></label></div>
-    <div class="row2"><label for="f-mail"><span data-en="Work email">E-mail professionnel</span><input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      <label for="f-area"><span data-en="Area">Pôle</span><select id="f-area" name="area"><option>Atlantic Care</option><option>Atlantic Link</option><option selected>Atlantic Lab</option><option>Atlantic Renew</option><option>Atlantic Robotics</option><option value="?" data-en="Not sure yet">Je ne sais pas encore</option></select></label></div>
+    <div class="row2"><label for="f-name"><span data-en="Full name">Nom et prénom</span><input id="f-name" name="name" autocomplete="name" placeholder="Prénom Nom" data-ph-en="First and last name"></label><label for="f-co"><span data-en="Company">Société</span><input id="f-co" name="company" autocomplete="organization" placeholder="Votre société" data-ph-en="Your company"></label></div>
+    <div class="row2"><label for="f-mail"><span data-en="Work email">E-mail professionnel</span><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="nom@societe.ma" data-ph-en="name@company.com"></label>
+      <label for="f-area"><span data-en="Area">Pôle</span><select id="f-area" name="area"><option value="?" selected data-en="Not sure yet">Je ne sais pas encore</option><option>Atlantic Care</option><option>Atlantic Link</option><option>Atlantic Lab</option><option>Atlantic Renew</option><option>Atlantic Robotics</option></select></label></div>
     <label for="f-msg"><span data-en="What you need">Votre besoin</span><textarea id="f-msg" name="msg" placeholder="Équipement, marque, symptômes, contraintes du site" data-ph-en="Equipment, brand, symptoms, site constraints"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <div><button class="btn" type="submit"><i></i><span data-en="Send request">Envoyer la demande</span></button></div>
@@ -338,7 +341,6 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
 <section class="closing" id="closing"><div class="wrap">
   <p class="label">Atlantic Mechatronics</p>
   <h2 data-en="From uncertainty<br>to control<span class='dot'>.</span>">De l’urgence<br>à la maîtrise<span class="dot">.</span></h2>
-  <div class="tri"><span>De l’urgence à la maîtrise</span><i></i><span>From uncertainty to control</span></div>
 </div></section>
 </main>
 
@@ -373,7 +375,7 @@ const AREAS=[
   ['Fiche de réparation & de test','Repair & test record']],
  ['RENEW','Atlantic Renew',['Cycle de vie & pièces','Lifecycle & spares'],
   ['Prolonger la vie des équipements, anticiper l’obsolescence et sécuriser vos pièces critiques.','Extend equipment life, anticipate obsolescence and secure your critical spares.'],
-  [['Inventaire et risque d’obsolescence','Inventory and obsolescence risk'],['Plan d’obsolescence chiffré et priorisé','Costed, prioritised obsolescence plan'],['Migration automates, variateurs et IHM','PLC, drive and HMI migration'],['Conformité d’armoires et thermographie IR','Cabinet conformity and IR thermography'],['Pièces rares via Chine, Europe et Amériques','Rare parts via China, Europe and the Americas']],
+  [['Inventaire et risque d’obsolescence','Inventory and obsolescence risk'],['Plan d’obsolescence chiffré et priorisé','Costed, prioritized obsolescence plan'],['Migration automates, variateurs et IHM','PLC, drive and HMI migration'],['Conformité d’armoires et thermographie IR','Cabinet conformity and IR thermography'],['Pièces rares via Chine, Europe et Amériques','Rare parts via China, Europe and the Americas']],
   ['Feuille de route du cycle de vie','Lifecycle roadmap']],
  ['ROBOTICS','Atlantic Robotics',['Robotique & IA','Robotics & AI'],
   ['Du choix du bon robot à l’IA sur site, avec des partenaires spécialisés et un interlocuteur unique.','From choosing the right robot to on-site AI, with specialist partners and one point of contact.'],
@@ -389,7 +391,7 @@ function renderRows(){const L=lang==='en'?1:0;
 let maniTween=null;
 function splitWords(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')}
 function maniAnim(){if(!window.gsap||!window.ScrollTrigger||RM)return;if(maniTween){maniTween.scrollTrigger&&maniTween.scrollTrigger.kill();maniTween.kill()}
- maniTween=gsap.fromTo('#mani .w',{color:'rgba(240,246,248,.16)'},{color:'rgba(240,246,248,1)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 78%',end:'bottom 42%',scrub:.5}})}
+ maniTween=gsap.fromTo('#mani .w',{color:'rgba(240,246,248,.34)'},{color:'rgba(240,246,248,1)',stagger:.12,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 78%',end:'bottom 42%',scrub:.5}})}
 /* ---------- headline synced to the pen ---------- */
 const HL={l1:[],l2:[],ranges:[[.03,.4],[.5,.97]],first:true,live:false};
 const HTXT={fr:['De l’urgence','à la maîtrise'],en:['From uncertainty','to control']};
@@ -564,7 +566,7 @@ function initGL(){
   vis=Math.max(hf,cf);canvas.style.opacity=vis.toFixed(3);preset=cf>hf?'closing':'hero'}
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- const H1=$('#heroT');H1.classList.add('tracked');const hero=$('.hero');
+ const H1=$('#heroT');const hero=$('.hero');let frames=0,started=false;
  const SV=new THREE.Vector3(),SR=new THREE.Vector3(),STAND_Y=.5,STAND_R=.85;
  function layoutHeadline(){cam.updateMatrixWorld();const W=innerWidth,Hh=innerHeight,m=W<900;
   SV.set(0,STAND_Y,0).project(cam);const cx=(SV.x+1)/2*W,cy=(1-SV.y)/2*Hh-hero.offsetTop;
@@ -578,6 +580,7 @@ function initGL(){
  const clock=new THREE.Clock();
  (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   if(vis<.01)return;
+  frames++;if(!started){started=true;H1.classList.add('tracked');document.body.classList.add('gl-run')}
   target(dt);solve(T);setDraw(prog);
   if(HL.live){const n=PH[ph][0],k=pt/PH[ph][1];if(n==='clear')HL.first=false;
    const fade=n==='clear'?easeIO(k):(n==='approach'?1:0);paintHeadline(n==='draw'?prog:(n==='approach'?0:1.2),fade,node.scale.x>.002?node.scale.x:0);
@@ -594,6 +597,8 @@ function initGL(){
   ui+=dt;if(ui>.08){ui=0;rx.textContent=fmt(T.x);ry.textContent=fmt(T.y);rz.textContent=fmt(T.z);const pc=Math.round(prog*100);rp.textContent=String(pc).padStart(3,'0');rbar.style.width=pc+'%'}
  })();
  if(!RM){HL.live=true;paintHeadline(0,0,0)}
+ // watchdog: if the browser never ticks animation frames (screenshot tools, frozen tabs), show the static version
+ setTimeout(()=>{if(frames<8&&vis>.01){HL.live=false;H1.classList.remove('tracked');[BL,BR].forEach(b=>{b.style.transform='';b.style.fontSize='';b.style.whiteSpace='';b.style.maxWidth=''});showHeadline();document.body.classList.remove('gl-run');canvas.style.display='none';document.querySelectorAll('.rv0,.rv').forEach(e=>{e.style.opacity='';e.style.transform='';e.style.visibility=''});document.querySelectorAll('#mani .w').forEach(w=>w.style.color='')}},2500);
  window.__ik=()=>{solve(T);robot.updateMatrixWorld(true);tip.getWorldPosition(tmp);return tmp.distanceTo(T)};
 }
 
