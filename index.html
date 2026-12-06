@@ -240,21 +240,19 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
 @media (max-width:1100px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc+.pc{padding:28px 22px 30px 0;border-left:0;border-bottom:1px solid var(--line)}.pc:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}}
 @media (max-width:600px){.pcs{grid-template-columns:minmax(0,1fr)}.pc:nth-child(even){padding-left:0;border-left:0}}
 
-/* stations: the five areas as work stations on the robot's floor ring */
-.stations{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s .6s;z-index:3}
+/* stations: five area modules floating in orbit around the robot arm */
+.stations{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s .8s;z-index:3}
 body.gl-run .stations{opacity:1}
-.stn{position:absolute;left:0;top:0;pointer-events:auto;text-decoration:none;color:var(--ice);will-change:transform}
-.stn i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--coral);background:rgba(1,26,51,.85);transition:transform .4s cubic-bezier(.7,0,.2,1),background .3s}
-.stn i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--coral);opacity:0;animation:ping 4s calc(var(--i)*.56s) cubic-bezier(.2,.7,.2,1) infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:.8}35%,100%{transform:scale(1.6);opacity:0}}
-.stn .c,.stn b{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
-.stn .c{top:16px;font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;color:var(--coral)}
-.stn b{top:32px;font-family:var(--f-d);font-weight:500;font-size:.95rem;letter-spacing:-.01em;padding:2px 6px;transition:color .3s}
-.stn:hover i,.stn:focus-visible i{transform:scale(1.25);background:var(--coral)}
-.stn:hover b,.stn:focus-visible b{color:var(--coral)}
-.stn:focus-visible{outline:none}
 body:not(.gl-run) .stations{display:none}
-@media (max-width:900px){.stn b{font-size:.78rem;top:28px}.stn .c{top:13px}.stn i{width:14px;height:14px;left:-7px;top:-7px}}
+.stn{position:absolute;left:0;top:0;pointer-events:auto;text-decoration:none;color:var(--ice);will-change:transform,opacity;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(240,246,248,.2);background:rgba(1,26,51,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,8,20,.35),inset 0 1px 0 rgba(240,246,248,.08);white-space:nowrap;transition:border-color .3s,background .3s}
+.stn i{width:8px;height:8px;border-radius:50%;background:var(--coral);position:relative;flex:none}
+.stn i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--coral);opacity:0;animation:ping 4s calc(var(--i)*.8s) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}40%,100%{transform:scale(1.8);opacity:0}}
+.stn .c{font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;color:var(--coral)}
+.stn b{font-family:var(--f-d);font-weight:500;font-size:.92rem;letter-spacing:-.01em}
+.stn:hover,.stn:focus-visible{border-color:var(--coral);background:rgba(253,91,74,.16);opacity:1!important}
+.stn:focus-visible{outline:none}
+@media (max-width:900px){.stn{padding:6px 11px 6px 9px;gap:7px}.stn b{font-size:.76rem}.stn .c{display:none}}
 /* mockup: drawn line-art */
 .dr{fill:none;stroke:var(--ice);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.7,0,.2,1)}
 .dr.k{stroke:var(--coral);stroke-width:1.8}
@@ -517,13 +515,22 @@ function initGL(){
  const lineM=op=>new THREE.LineBasicMaterial({color:0x9fc0de,transparent:true,opacity:op});
  const circle=(r,op)=>{const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,.004,Math.sin(a)*r))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineM(op)))};
  circle(1.35,.16);circle(2.5,.1);circle(4.2,.05);
- const ST_R=4.2,ST_A=[158,124,90,56,22],stEls=[...document.querySelectorAll('#stations .stn')];
- const stPts=ST_A.map(()=>new THREE.Vector3());const placeSt=()=>{const m=mob(),rx=m?2.6:4.2,rz=m?5.2:2.6;ST_A.forEach((d,i)=>{const a=d*Math.PI/180;stPts[i].set(Math.cos(a)*rx,.004,Math.sin(a)*rz)})};placeSt();addEventListener('resize',()=>{placeSt();spokes.forEach((l,i)=>l.geometry.setFromPoints([stPts[i].clone().setLength(1.35),stPts[i]]))});
- const spokes=stPts.map(p=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p.clone().setLength(1.35),p]),new THREE.LineBasicMaterial({color:0xFD5B4A,transparent:true,opacity:0}));scene.add(l);return l});
- let stHover=-1;stEls.forEach((e,i)=>{e.addEventListener('pointerenter',()=>stHover=i);e.addEventListener('pointerleave',()=>stHover=-1);e.addEventListener('focus',()=>stHover=i);e.addEventListener('blur',()=>stHover=-1)});
- const SP=new THREE.Vector3();
- function layoutStations(t){const W=innerWidth,Hh=innerHeight,oy=hero.offsetTop;stPts.forEach((p,i)=>{SP.copy(p).project(cam);const x=(SP.x+1)/2*W,y=(1-SP.y)/2*Hh-oy;stEls[i].style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-   const idle=.10+.10*Math.max(0,Math.sin(t*1.6-i*.9));const tg=stHover===i?.95:(stHover<0?idle:.04);spokes[i].material.opacity+=(tg-spokes[i].material.opacity)*.15})}
+ // five area modules floating in orbit around the arm, tethered to its joints
+ const stEls=[...document.querySelectorAll('#stations .stn')],SY=[3.9,2.3,4.5,1.9,3.2];
+ const stPts=stEls.map(()=>new THREE.Vector3());let orb=0,orbV=1,stHover=-1;
+ const tethers=stEls.map(()=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xFD5B4A,transparent:true,opacity:.0,dashSize:.08,gapSize:.06}));scene.add(l);return l});
+ stEls.forEach((e,i)=>{e.addEventListener('pointerenter',()=>stHover=i);e.addEventListener('pointerleave',()=>stHover=-1);e.addEventListener('focus',()=>stHover=i);e.addEventListener('blur',()=>stHover=-1)});
+ const SP=new THREE.Vector3(),JW=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],CD=new THREE.Vector3();
+ function layoutStations(t,dt){const m=mob(),rx=m?2.3:3.7,rz=m?2.0:2.7;orbV+=((stHover<0&&!RM?1:0)-orbV)*.08;orb+=dt*.07*orbV;
+  sh.getWorldPosition(JW[0]);el.getWorldPosition(JW[1]);wr.getWorldPosition(JW[2]);
+  const W=innerWidth,Hh=innerHeight,oy=hero.offsetTop;
+  stPts.forEach((p,i)=>{const a=orb+i*Math.PI*2/5+.35;p.set(Math.sin(a)*rx,SY[i]*(m?.85:1)+Math.sin(t*.9+i*1.7)*.12,Math.cos(a)*rz);
+   let best=JW[0],bd=1e9;JW.forEach(j=>{const d=j.distanceTo(p);if(d<bd){bd=d;best=j}});
+   const pos=tethers[i].geometry.attributes.position;pos.setXYZ(0,best.x,best.y,best.z);pos.setXYZ(1,p.x,p.y,p.z);pos.needsUpdate=true;tethers[i].computeLineDistances();
+   const front=(Math.cos(a)+1)/2,tg=stHover===i?.9:(stHover<0?.12+.2*front:.05);tethers[i].material.opacity+=(tg-tethers[i].material.opacity)*.15;
+   SP.copy(p).project(cam);const x=(SP.x+1)/2*W,y=(1-SP.y)/2*Hh-oy,sc=.82+.18*front;
+   const e=stEls[i];e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
+   e.style.opacity=(.5+.5*front).toFixed(3);e.style.zIndex=front>.5?4:2})}
  {const p=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2,l=i%10===0?.22:.09;p.push(new THREE.Vector3(Math.cos(a)*2.5,.004,Math.sin(a)*2.5),new THREE.Vector3(Math.cos(a)*(2.5+l),.004,Math.sin(a)*(2.5+l)))}scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),lineM(.18)))}
 
  // signature curve (from the logo stroke)
@@ -636,7 +643,7 @@ function initGL(){
   const pr=P[preset]();const f=1-Math.exp(-dt*1.6);cp.lerp(tmp.set(...pr.p),f);cl.lerp(tmp.set(...pr.l),f);
   const a=RM?0:Math.sin(t*.09)*.07+mx*.1;const dx=cp.x-cl.x,dz=cp.z-cl.z;
   cam.position.set(cl.x+dx*Math.cos(a)-dz*Math.sin(a),cp.y-my*.5,cl.z+dx*Math.sin(a)+dz*Math.cos(a));cam.lookAt(cl);
-  if(preset==='hero'||scrollY<innerHeight){layoutHeadline();layoutStations(t)}
+  if(preset==='hero'||scrollY<innerHeight){layoutHeadline();layoutStations(t,dt)}
   renderer.render(scene,cam);
  })();
  if(!RM){HL.live=true;paintHeadline(0,0,0)}
