@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Atlantic Mechatronics : automatisation industrielle, instrumentation, réparation électronique et robotique. De l’urgence à la maîtrise.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Atlantic Mechatronics</title>
+<title>Atlantic Mechatronics · Automatisation industrielle et robotique au Maroc</title>
+<meta name="theme-color" content="#011a33">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Atlantic Mechatronics"><meta property="og:title" content="Atlantic Mechatronics · De l’urgence à la maîtrise"><meta property="og:description" content="Automatisation industrielle, contrôle et fiabilité OT de bout en bout, au service de l’industrie au Maroc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23011a33'/%3E%3Cpath d='M8 40 C18 40 22 12 30 12 C36 12 30 44 40 44 L46 44' fill='none' stroke='%23F0F6F8' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='44' r='5' fill='none' stroke='%23FD5B4A' stroke-width='4'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +222,56 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
   .hero-foot{gap:18px}
   .hero-foot .cta{gap:18px}
 }
+
+
+.pcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:0;border-top:1px solid var(--line)}
+.pc{display:flex;flex-direction:column;gap:10px;padding:30px 22px 34px 0;text-decoration:none;position:relative;min-width:0}
+.pc+.pc{padding-left:22px;border-left:1px solid var(--line)}
+.pc::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pc:hover::before,.pc:focus-visible::before{transform:none}
+.pc .ico svg{width:72px;height:72px;margin-bottom:12px}
+.pc .code{font-family:var(--f-m);font-size:.68rem;letter-spacing:.16em;color:var(--coral)}
+.pc .nm{font-family:var(--f-d);font-weight:500;font-size:clamp(1.2rem,1.6vw,1.45rem);letter-spacing:-.02em}
+.pc .sb{color:var(--ice);font-size:.92rem}
+.pc .ld{color:var(--mute);font-size:.88rem;flex:1}
+.pc .go{font-family:var(--f-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-top:10px;display:inline-flex;gap:10px}
+.pc .go i{font-style:normal;color:var(--coral);transition:transform .4s cubic-bezier(.7,0,.2,1)}.pc:hover .go i{transform:translateX(6px)}
+#rows.on .dr{stroke-dashoffset:0}
+@media (max-width:1100px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc+.pc{padding:28px 22px 30px 0;border-left:0;border-bottom:1px solid var(--line)}.pc:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}}
+@media (max-width:600px){.pcs{grid-template-columns:minmax(0,1fr)}.pc:nth-child(even){padding-left:0;border-left:0}}
+
+/* stations: the five areas as work stations on the robot's floor ring */
+.stations{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s .6s;z-index:3}
+body.gl-run .stations{opacity:1}
+.stn{position:absolute;left:0;top:0;pointer-events:auto;text-decoration:none;color:var(--ice);will-change:transform}
+.stn i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--coral);background:rgba(1,26,51,.85);transition:transform .4s cubic-bezier(.7,0,.2,1),background .3s}
+.stn i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--coral);opacity:0;animation:ping 4s calc(var(--i)*.56s) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}35%,100%{transform:scale(1.6);opacity:0}}
+.stn .c,.stn b{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.stn .c{top:16px;font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;color:var(--coral)}
+.stn b{top:32px;font-family:var(--f-d);font-weight:500;font-size:.95rem;letter-spacing:-.01em;padding:2px 6px;transition:color .3s}
+.stn:hover i,.stn:focus-visible i{transform:scale(1.25);background:var(--coral)}
+.stn:hover b,.stn:focus-visible b{color:var(--coral)}
+.stn:focus-visible{outline:none}
+body:not(.gl-run) .stations{display:none}
+@media (max-width:900px){.stn b{font-size:.78rem;top:28px}.stn .c{top:13px}.stn i{width:14px;height:14px;left:-7px;top:-7px}}
+/* mockup: drawn line-art */
+.dr{fill:none;stroke:var(--ice);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.7,0,.2,1)}
+.dr.k{stroke:var(--coral);stroke-width:1.8}
+.ico svg{width:100px;height:100px;display:block;opacity:.95}
+.row.open .ico .dr,.sct.on .dr{stroke-dashoffset:0}
+.sct .art{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+.spin{transform-box:view-box;transform-origin:80px 34px}
+.sct.on .spin{animation:spin 7s 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fig{position:relative}
+.fig::before{content:"";position:absolute;left:0;right:24px;top:-1px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.fig+.fig::before{left:24px}
+.fig.on::before{transform:none}
+.figs{border-top-color:var(--line)}
+.mk{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--coral);color:#011a33;font:11px var(--f-m);letter-spacing:.06em;padding:6px 10px;border-radius:3px}
+@media (max-width:900px){.ico svg{width:64px;height:64px}.fig+.fig::before{left:0}.fig:nth-child(even)::before{left:24px}}
+@media (prefers-reduced-motion:reduce){.dr{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -235,6 +288,7 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
 
 <main id="top">
 <section class="hero">
+  <nav class="stations" id="stations" aria-label="Pôles"><a class="stn" href="care.html" style="--i:0"><i></i><span class="c">01</span><b>Care</b></a><a class="stn" href="link.html" style="--i:1"><i></i><span class="c">02</span><b>Link</b></a><a class="stn" href="lab.html" style="--i:2"><i></i><span class="c">03</span><b>Lab</b></a><a class="stn" href="renew.html" style="--i:3"><i></i><span class="c">04</span><b>Renew</b></a><a class="stn" href="robotics.html" style="--i:4"><i></i><span class="c">05</span><b>Robotics</b></a></nav>
   <svg class="fallback" viewBox="0 0 600 240" fill="none" aria-hidden="true"><path d="M0 200 C10 196 18 204 30 198 S48 190 58 199 S76 186 86 196 S100 186 110 188 C150 160 200 70 268 12 C286 8 288 40 281 90 S290 175 330 205 C360 210 390 196 420 192 L432 152 L447 236 L461 176 L472 198 L570 204" stroke="#F0F6F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="584" cy="204" r="9" stroke="#FD5B4A" stroke-width="4"/></svg>
   <h1 id="heroT" aria-label="De l’urgence à la maîtrise."><span class="hl hl-l" id="hlL" aria-hidden="true"><span id="l1">De l’urgence</span></span><span class="hl hl-r" id="hlR" aria-hidden="true"><span id="l2">à la maîtrise</span><span class="dot" id="hdot">.</span></span></h1>
   <div class="wrap hero-foot">
@@ -256,12 +310,7 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
 <section class="sec solid" id="areas"><div class="wrap">
   <div class="split"><div><p class="label" data-en="Five areas">Cinq pôles</p><h2 class="h2 rv" style="margin-top:18px" data-en="One point of contact<em>.</em>">Un seul interlocuteur<em>.</em></h2></div>
   <p class="rv" data-en="From the 24/7 hotline to on-site AI, every area answers to a single coordinator who follows each request to closure.">De la hotline 24/7 à l’IA sur site, chaque pôle répond à un responsable unique qui suit vos demandes jusqu’à leur clôture.</p></div>
-  <div class="rows" id="rows"><div class="row open"><button class="rh" id="rh-0" aria-expanded="true" aria-controls="rb-0"><span class="code">CARE</span><span class="nm">Atlantic Care</span><span class="sb">Support &amp; terrain</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-0" role="region" aria-labelledby="rh-0"><div><div class="rin"><div class="c2"><p class="lede">Support 24/7, intervention terrain et expertise intégrée à vos équipes, à distance ou sur site.</p><p class="dl">Livrable<span>Dossier d’intervention</span></p></div><ul><li>Hotline 24/7/365 avec ingénieurs seniors</li><li>Intervention d’urgence, délais contractuels</li><li>Mise en service et renfort pour arrêts programmés</li><li>Techniciens postés en 2×8, 3×8 ou continu</li><li>Boucles 4-20 mA / HART et réglage PID validé</li></ul></div></div></div></div><div class="row"><button class="rh" id="rh-1" aria-expanded="false" aria-controls="rb-1"><span class="code">LINK</span><span class="nm">Atlantic Link</span><span class="sb">Réseaux &amp; OT</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-1" role="region" aria-labelledby="rh-1"><div><div class="rin"><div class="c2"><p class="lede">Des réseaux industriels stables, documentés et protégés. Fini les pertes de communication inexpliquées.</p><p class="dl">Livrable<span>Rapport de santé réseau</span></p></div><ul><li>Diagnostic PROFIBUS DP/PA, PROFINET, Modbus, EtherNet/IP</li><li>Audits CEM et équipotentialité</li><li>Cartographie et documentation réseau</li><li>Surveillance passive, alerte avant la panne</li><li>Cybersécurité OT ISA/IEC 62443 et sauvegardes</li></ul></div></div></div></div><div class="row"><button class="rh" id="rh-2" aria-expanded="false" aria-controls="rb-2"><span class="code">LAB</span><span class="nm">Atlantic Lab</span><span class="sb">Réparation électronique</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-2" role="region" aria-labelledby="rh-2"><div><div class="rin"><div class="c2"><p class="lede">Réparation de cartes au niveau composant, à la demande ou sous contrat de partenariat.</p><p class="dl">Livrable<span>Fiche de réparation &amp; de test</span></p></div><ul><li>Automates, variateurs, servos et CNC</li><li>Recherche de la cause, pas seulement de la panne</li><li>Bancs de test configurés pour vos machines</li><li>Test sous charge 24–48 h avant retour</li><li>Étiquette QR de traçabilité et garantie</li></ul></div></div></div></div><div class="row"><button class="rh" id="rh-3" aria-expanded="false" aria-controls="rb-3"><span class="code">RENEW</span><span class="nm">Atlantic Renew</span><span class="sb">Cycle de vie &amp; pièces</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-3" role="region" aria-labelledby="rh-3"><div><div class="rin"><div class="c2"><p class="lede">Prolonger la vie des équipements, anticiper l’obsolescence et sécuriser vos pièces critiques.</p><p class="dl">Livrable<span>Feuille de route du cycle de vie</span></p></div><ul><li>Inventaire et risque d’obsolescence</li><li>Plan d’obsolescence chiffré et priorisé</li><li>Migration automates, variateurs et IHM</li><li>Conformité d’armoires et thermographie IR</li><li>Pièces rares via Chine, Europe et Amériques</li></ul></div></div></div></div><div class="row"><button class="rh" id="rh-4" aria-expanded="false" aria-controls="rb-4"><span class="code">ROBOTICS</span><span class="nm">Atlantic Robotics</span><span class="sb">Robotique &amp; IA</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-4" role="region" aria-labelledby="rh-4"><div><div class="rin"><div class="c2"><p class="lede">Du choix du bon robot à l’IA sur site, avec des partenaires spécialisés et un interlocuteur unique.</p><p class="dl">Livrable<span>Étude de faisabilité robotique</span></p></div><ul><li>Étude de besoin, faisabilité et ROI</li><li>Choix du robot : articulé, SCARA, cobot, AMR</li><li>Intégration et mise en service</li><li>Vision industrielle et IA sur site</li><li>Maintenance prédictive et pièces robots</li></ul></div></div></div></div></div>
+  <div class="rows pcs" id="rows"></div>
 </div></section>
 
 <section class="sec solid" id="contract" style="background:var(--bg-2)"><div class="wrap">
@@ -299,11 +348,11 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
   <div class="split"><div><p class="label" data-en="Industries">Secteurs</p><h2 class="h2 rv" style="margin-top:18px" data-en="Where downtime costs the most<em>.</em>">Là où l’arrêt coûte cher<em>.</em></h2></div>
   <p class="rv" data-en="Continuous-process plants, port installations and large production assets. We agree equipment families, site constraints and acceptance criteria before each engagement.">Sites à processus continu, installations portuaires et grands outils de production. Familles d’équipements, contraintes du site et critères de réception sont définis avant chaque mission.</p></div>
   <div class="secs">
-    <div class="sct rv"><span class="c">ENR</span><h3 data-en="Power & energy">Énergie</h3><p data-en="DCS, PLCs, field instrumentation, control loops, drives.">DCS, automates, instrumentation, boucles de régulation, variateurs.</p></div>
-    <div class="sct rv"><span class="c">MIN</span><h3 data-en="Mining">Mines</h3><p data-en="Conveyors, crushers, stackers and reclaimers, fieldbus networks.">Convoyeurs, concasseurs, stackers-reclaimers, réseaux de terrain.</p></div>
-    <div class="sct rv"><span class="c">PRT</span><h3>Ports</h3><p data-en="Cranes, ship loaders and unloaders, control cabinets.">Portiques, grues, chargeurs et déchargeurs de navires, armoires.</p></div>
-    <div class="sct rv"><span class="c">CEM</span><h3 data-en="Cement">Cimenteries</h3><p data-en="Process control, legacy systems, obsolescence management.">Contrôle de procédé, systèmes anciens, gestion de l’obsolescence.</p></div>
-    <div class="sct rv"><span class="c">H2O</span><h3 data-en="Water & desalination">Eau & dessalement</h3><p data-en="Measurement loops, pumping stations, PLC and SCADA.">Boucles de mesure, stations de pompage, automates et SCADA.</p></div>
+    <div class="sct rv"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><path class="dr" pathLength="1" d="M10 86 H150"/><path class="dr" pathLength="1" d="M77 86 L79 38 H81 L83 86"/><g class="spin"><path class="dr" pathLength="1" d="M80 34 L80 4"/><path class="dr" pathLength="1" d="M80 34 L54 49"/><path class="dr" pathLength="1" d="M80 34 L106 49"/></g><circle class="dr k" pathLength="1" cx="80" cy="34" r="3"/></svg><span class="c">ENR</span><h3 data-en="Power & energy">Énergie</h3><p data-en="DCS, PLCs, field instrumentation, control loops, drives.">DCS, automates, instrumentation, boucles de régulation, variateurs.</p></div>
+    <div class="sct rv"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><path class="dr" pathLength="1" d="M10 86 H150"/><path class="dr" pathLength="1" d="M22 78 L118 34"/><path class="dr" pathLength="1" d="M26 86 L22 78 M114 86 L118 34"/><circle class="dr" pathLength="1" cx="22" cy="78" r="5"/><circle class="dr" pathLength="1" cx="118" cy="34" r="5"/><path class="dr k" pathLength="1" d="M48 62 l6 -6 l6 4 z M74 50 l6 -6 l6 4 z"/><path class="dr" pathLength="1" d="M118 86 L136 56 L152 86"/></svg><span class="c">MIN</span><h3 data-en="Mining">Mines</h3><p data-en="Conveyors, crushers, stackers and reclaimers, fieldbus networks.">Convoyeurs, concasseurs, stackers-reclaimers, réseaux de terrain.</p></div>
+    <div class="sct rv"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><path class="dr" pathLength="1" d="M40 86 V20 M100 86 V20"/><path class="dr" pathLength="1" d="M28 20 H146"/><path class="dr" pathLength="1" d="M110 20 h14 v6 h-14z"/><path class="dr" pathLength="1" d="M117 26 V52"/><path class="dr k" pathLength="1" d="M103 52 h28 v14 h-28z"/><path class="dr" pathLength="1" d="M10 86 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></svg><span class="c">PRT</span><h3>Ports</h3><p data-en="Cranes, ship loaders and unloaders, control cabinets.">Portiques, grues, chargeurs et déchargeurs de navires, armoires.</p></div>
+    <div class="sct rv"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><path class="dr" pathLength="1" d="M10 86 H150"/><path class="dr" pathLength="1" d="M18 86 V30 h22 v56"/><path class="dr" pathLength="1" d="M46 86 V42 h20 v44"/><path class="dr" pathLength="1" d="M76 74 L148 58 L150 66 L78 82 z"/><path class="dr" pathLength="1" d="M120 62 V16 h7 V60"/><circle class="dr k" pathLength="1" cx="124" cy="10" r="3"/></svg><span class="c">CEM</span><h3 data-en="Cement">Cimenteries</h3><p data-en="Process control, legacy systems, obsolescence management.">Contrôle de procédé, systèmes anciens, gestion de l’obsolescence.</p></div>
+    <div class="sct rv"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><path class="dr" pathLength="1" d="M80 10 C80 10 60 38 60 52 a20 20 0 0 0 40 0 C100 38 80 10 80 10 Z"/><path class="dr k" pathLength="1" d="M72 54 a8 8 0 0 0 8 8"/><path class="dr" pathLength="1" d="M10 84 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></svg><span class="c">H2O</span><h3 data-en="Water & desalination">Eau & dessalement</h3><p data-en="Measurement loops, pumping stations, PLC and SCADA.">Boucles de mesure, stations de pompage, automates et SCADA.</p></div>
   </div>
 </div></section>
 
@@ -372,11 +421,10 @@ const AREAS=[
   ['Du choix du bon robot à l’IA sur site, avec des partenaires spécialisés et un interlocuteur unique.','From choosing the right robot to on-site AI, with specialist partners and one point of contact.'],
   [['Étude de besoin, faisabilité et ROI','Needs, feasibility and ROI study'],['Choix du robot : articulé, SCARA, cobot, AMR','Robot selection: articulated, SCARA, cobot, AMR'],['Intégration et mise en service','Integration and commissioning'],['Vision industrielle et IA sur site','Machine vision and on-site AI'],['Maintenance prédictive et pièces robots','Predictive maintenance and robot spares']],
   ['Étude de faisabilité robotique','Robotics feasibility study']]];
+const ICO={"CARE": "<path class=\"dr\" pathLength=\"1\" d=\"M24 54 V44 a24 24 0 0 1 48 0 V54\"/><path class=\"dr\" pathLength=\"1\" d=\"M17 50 h10 v20 h-10z\"/><path class=\"dr\" pathLength=\"1\" d=\"M69 50 h10 v20 h-10z\"/><path class=\"dr\" pathLength=\"1\" d=\"M74 70 q0 12 -18 12 h-4\"/><circle class=\"dr k\" pathLength=\"1\" cx=\"48\" cy=\"82\" r=\"3\"/>", "LINK": "<circle class=\"dr\" pathLength=\"1\" cx=\"18\" cy=\"48\" r=\"6\"/><circle class=\"dr\" pathLength=\"1\" cx=\"48\" cy=\"18\" r=\"6\"/><circle class=\"dr\" pathLength=\"1\" cx=\"78\" cy=\"48\" r=\"6\"/><circle class=\"dr\" pathLength=\"1\" cx=\"48\" cy=\"78\" r=\"6\"/><path class=\"dr\" pathLength=\"1\" d=\"M24 48 H39 M57 48 H72 M48 24 V39 M48 57 V72\"/><circle class=\"dr k\" pathLength=\"1\" cx=\"48\" cy=\"48\" r=\"9\"/>", "LAB": "<path class=\"dr\" pathLength=\"1\" d=\"M12 20 h72 v56 h-72z\"/><path class=\"dr\" pathLength=\"1\" d=\"M38 36 h20 v24 h-20z\"/><path class=\"dr\" pathLength=\"1\" d=\"M42 36 v-6 M48 36 v-6 M54 36 v-6 M42 60 v6 M48 60 v6 M54 60 v6\"/><path class=\"dr\" pathLength=\"1\" d=\"M12 32 h14 v12 h12 M58 48 h12 v16 h14\"/><circle class=\"dr k\" pathLength=\"1\" cx=\"70\" cy=\"64\" r=\"3\"/>", "RENEW": "<path class=\"dr\" pathLength=\"1\" d=\"M72 36 A28 28 0 1 0 76 56\"/><path class=\"dr\" pathLength=\"1\" d=\"M73 22 v14 h-14\"/><circle class=\"dr k\" pathLength=\"1\" cx=\"48\" cy=\"48\" r=\"10\"/><path class=\"dr\" pathLength=\"1\" d=\"M48 32 v6 M48 58 v6 M32 48 h6 M58 48 h6\"/>", "ROBOTICS": "<path class=\"dr\" pathLength=\"1\" d=\"M26 82 h44\"/><path class=\"dr\" pathLength=\"1\" d=\"M36 82 l5 -10 h14 l5 10\"/><path class=\"dr\" pathLength=\"1\" d=\"M48 72 L34 44\"/><path class=\"dr\" pathLength=\"1\" d=\"M34 44 L64 30\"/><circle class=\"dr\" pathLength=\"1\" cx=\"48\" cy=\"72\" r=\"4\"/><circle class=\"dr\" pathLength=\"1\" cx=\"34\" cy=\"44\" r=\"4\"/><path class=\"dr\" pathLength=\"1\" d=\"M64 30 l9 -5 M64 30 l7 7\"/><circle class=\"dr k\" pathLength=\"1\" cx=\"64\" cy=\"30\" r=\"3\"/>"};
 let openIdx=0;
 function renderRows(){const L=lang==='en'?1:0;
- $('#rows').innerHTML=AREAS.map((a,i)=>`<div class="row${i===openIdx?' open':''}"><button class="rh" id="rh-${i}" aria-expanded="${i===openIdx}" aria-controls="rb-${i}"><span class="code">${a[0]}</span><span class="nm">${a[1]}</span><span class="sb">${a[2][L]}</span><span class="pl" aria-hidden="true"></span></button>
- <div class="rb" id="rb-${i}" role="region" aria-labelledby="rh-${i}"><div><div class="rin"><div class="c2"><p class="lede">${a[3][L]}</p><p class="dl">${L?'Deliverable':'Livrable'}<span>${a[5][L]}</span></p></div><ul>${a[4].map(x=>`<li>${x[L]}</li>`).join('')}</ul></div></div></div></div>`).join('');
- $$('.rh').forEach((b,i)=>b.addEventListener('click',()=>{openIdx=openIdx===i?-1:i;$$('.row').forEach((r,j)=>{r.classList.toggle('open',j===openIdx);r.querySelector('.rh').setAttribute('aria-expanded',j===openIdx)});setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),650)}))}
+ $('#rows').innerHTML=AREAS.map((a,i)=>`<a class="pc" href="${a[0].toLowerCase()}.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 96 96">${ICO[a[0]]}</svg></span><span class="code">${String(i+1).padStart(2,'0')} · ${a[0]}</span><span class="nm">${a[1]}</span><span class="sb">${a[2][L]}</span><span class="ld">${a[3][L]}</span><span class="go">${L?'Explore':'Découvrir'}<i>→</i></span></a>`).join('')}
 
 /* ---------- i18n ---------- */
 let maniTween=null;
@@ -469,12 +517,19 @@ function initGL(){
  const lineM=op=>new THREE.LineBasicMaterial({color:0x9fc0de,transparent:true,opacity:op});
  const circle=(r,op)=>{const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,.004,Math.sin(a)*r))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineM(op)))};
  circle(1.35,.16);circle(2.5,.1);circle(4.2,.05);
+ const ST_R=4.2,ST_A=[158,124,90,56,22],stEls=[...document.querySelectorAll('#stations .stn')];
+ const stPts=ST_A.map(()=>new THREE.Vector3());const placeSt=()=>{const m=mob(),rx=m?2.6:4.2,rz=m?5.2:2.6;ST_A.forEach((d,i)=>{const a=d*Math.PI/180;stPts[i].set(Math.cos(a)*rx,.004,Math.sin(a)*rz)})};placeSt();addEventListener('resize',()=>{placeSt();spokes.forEach((l,i)=>l.geometry.setFromPoints([stPts[i].clone().setLength(1.35),stPts[i]]))});
+ const spokes=stPts.map(p=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p.clone().setLength(1.35),p]),new THREE.LineBasicMaterial({color:0xFD5B4A,transparent:true,opacity:0}));scene.add(l);return l});
+ let stHover=-1;stEls.forEach((e,i)=>{e.addEventListener('pointerenter',()=>stHover=i);e.addEventListener('pointerleave',()=>stHover=-1);e.addEventListener('focus',()=>stHover=i);e.addEventListener('blur',()=>stHover=-1)});
+ const SP=new THREE.Vector3();
+ function layoutStations(t){const W=innerWidth,Hh=innerHeight,oy=hero.offsetTop;stPts.forEach((p,i)=>{SP.copy(p).project(cam);const x=(SP.x+1)/2*W,y=(1-SP.y)/2*Hh-oy;stEls[i].style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+   const idle=.10+.10*Math.max(0,Math.sin(t*1.6-i*.9));const tg=stHover===i?.95:(stHover<0?idle:.04);spokes[i].material.opacity+=(tg-spokes[i].material.opacity)*.15})}
  {const p=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2,l=i%10===0?.22:.09;p.push(new THREE.Vector3(Math.cos(a)*2.5,.004,Math.sin(a)*2.5),new THREE.Vector3(Math.cos(a)*(2.5+l),.004,Math.sin(a)*(2.5+l)))}scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),lineM(.18)))}
 
  // signature curve (from the logo stroke)
  const PZ=2.7;
  const LP=[[0,200],[16,194],[30,203],[44,188],[58,199],[72,184],[86,196],[100,186],[128,166],[165,118],[205,62],[240,26],[268,10],[284,14],[286,40],[280,84],[279,130],[290,172],[312,198],[342,206],[372,200],[404,194],[420,192],[432,152],[447,236],[461,176],[472,198],[490,204],[530,204],[566,204]];
- const toW=([x,y])=>new THREE.Vector3(x/704*6.4-3.0,(1-y/254)*2.9+1.2,PZ);
+ const SX=.43;const toW=([x,y])=>new THREE.Vector3(x/704*6.4-3.0+SX,(1-y/254)*2.9+1.2,PZ);
  const curve=new THREE.CatmullRomCurve3(LP.map(toW),false,'centripetal');
  let uPeak=0,uPulse=1;{let ym=-1;const xp=toW([420,0]).x;let found=false;for(let u=0;u<=1;u+=.002){const q=curve.getPointAt(u);if(q.y>ym){ym=q.y;uPeak=u}if(!found&&q.x>=xp){uPulse=u;found=true}}}
  HL.ranges=[[.03,uPeak-.02],[uPeak+(uPulse-uPeak)*.3,.95]];
@@ -495,7 +550,7 @@ function initGL(){
  const node=new THREE.Mesh(new THREE.TorusGeometry(.15,.03,16,64),coralM);node.position.copy(nodeP);scene.add(node);
  const nodeGlow=sprite(0xFD5B4A,1.1);nodeGlow.position.copy(nodeP);
  // work-plane corner marks
- {const p=[],x0=-3.4,x1=3.75,y0=.85,y1=4.45,l=.24;[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,sx,sy])=>{p.push(new THREE.Vector3(x,y,PZ),new THREE.Vector3(x+sx*l,y,PZ),new THREE.Vector3(x,y,PZ),new THREE.Vector3(x,y+sy*l,PZ))});
+ {const p=[],x0=-3.4+SX,x1=3.75+SX,y0=.85,y1=4.45,l=.24;[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,sx,sy])=>{p.push(new THREE.Vector3(x,y,PZ),new THREE.Vector3(x+sx*l,y,PZ),new THREE.Vector3(x,y,PZ),new THREE.Vector3(x,y+sy*l,PZ))});
   scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),lineM(.28)))}
 
  // robot arm (yaw · shoulder · elbow · wrist pitch · tool)
@@ -581,7 +636,7 @@ function initGL(){
   const pr=P[preset]();const f=1-Math.exp(-dt*1.6);cp.lerp(tmp.set(...pr.p),f);cl.lerp(tmp.set(...pr.l),f);
   const a=RM?0:Math.sin(t*.09)*.07+mx*.1;const dx=cp.x-cl.x,dz=cp.z-cl.z;
   cam.position.set(cl.x+dx*Math.cos(a)-dz*Math.sin(a),cp.y-my*.5,cl.z+dx*Math.sin(a)+dz*Math.cos(a));cam.lookAt(cl);
-  if(preset==='hero'||scrollY<innerHeight)layoutHeadline();
+  if(preset==='hero'||scrollY<innerHeight){layoutHeadline();layoutStations(t)}
   renderer.render(scene,cam);
  })();
  if(!RM){HL.live=true;paintHeadline(0,0,0)}
@@ -605,5 +660,19 @@ setLang(lang);initGL();initScroll();
 })();
 </script>
 
+
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.dr').forEach(()=>{});
+const stag=root=>root.querySelectorAll('.dr').forEach((p,i)=>p.style.transitionDelay=(.08*i+.15)+'s');
+document.querySelectorAll('.sct').forEach(stag);
+new MutationObserver(()=>document.querySelectorAll('.ico').forEach(stag)).observe(document.getElementById('rows'),{childList:true});
+document.querySelectorAll('.ico').forEach(stag);
+// split-flap style figures: digits roll, then lock left to right
+const roll=b=>{const fin=b.textContent,ch=[...fin];if(RM)return;let t=0;const id=setInterval(()=>{t++;b.textContent=ch.map((c,i)=>/\d/.test(c)&&t<6+i*2?String(Math.random()*10|0):c).join('');if(t>6+ch.length*2){clearInterval(id);b.textContent=fin}},45)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('on');if(el.classList.contains('fig'))roll(el.querySelector('b'));io.unobserve(el)}),{threshold:.35});
+document.querySelectorAll('.sct,.fig,#rows').forEach(el=>io.observe(el));
+})();
+</script>
 </body>
 </html>
