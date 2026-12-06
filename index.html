@@ -240,19 +240,22 @@ footer .meta{font-family:var(--f-m);font-size:.68rem;color:var(--dim);letter-spa
 @media (max-width:1100px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc+.pc{padding:28px 22px 30px 0;border-left:0;border-bottom:1px solid var(--line)}.pc:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}}
 @media (max-width:600px){.pcs{grid-template-columns:minmax(0,1fr)}.pc:nth-child(even){padding-left:0;border-left:0}}
 
-/* stations: five area modules floating in orbit around the robot arm */
+/* stations: five area icons floating in orbit around the robot arm */
 .stations{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s .8s;z-index:3}
 body.gl-run .stations{opacity:1}
 body:not(.gl-run) .stations{display:none}
-.stn{position:absolute;left:0;top:0;pointer-events:auto;text-decoration:none;color:var(--ice);will-change:transform,opacity;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(240,246,248,.2);background:rgba(1,26,51,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,8,20,.35),inset 0 1px 0 rgba(240,246,248,.08);white-space:nowrap;transition:border-color .3s,background .3s}
-.stn i{width:8px;height:8px;border-radius:50%;background:var(--coral);position:relative;flex:none}
-.stn i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--coral);opacity:0;animation:ping 4s calc(var(--i)*.8s) cubic-bezier(.2,.7,.2,1) infinite}
-@keyframes ping{0%{transform:scale(.5);opacity:.9}40%,100%{transform:scale(1.8);opacity:0}}
-.stn .c{font-family:var(--f-m);font-size:.62rem;letter-spacing:.16em;color:var(--coral)}
-.stn b{font-family:var(--f-d);font-weight:500;font-size:.92rem;letter-spacing:-.01em}
-.stn:hover,.stn:focus-visible{border-color:var(--coral);background:rgba(253,91,74,.16);opacity:1!important}
+.stn{position:absolute;left:0;top:0;pointer-events:auto;text-decoration:none;color:var(--ice);will-change:transform,opacity;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(240,246,248,.22);background:rgba(1,26,51,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,8,20,.35),inset 0 1px 0 rgba(240,246,248,.1);transition:border-color .3s,background .3s}
+.stn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--coral);opacity:0;animation:ping 5s calc(var(--i)*1s) cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+@keyframes ping{0%{transform:scale(.85);opacity:.7}40%,100%{transform:scale(1.35);opacity:0}}
+.stn svg{width:56px;height:56px;overflow:visible}
+.stn svg *{fill:none;stroke:var(--ice);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.stn svg .k{stroke:var(--coral);stroke-width:2}
+.stn b{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);font-family:var(--f-d);font-weight:500;font-size:.85rem;white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;text-shadow:0 2px 10px rgba(1,26,51,.9)}
+.stn:hover,.stn:focus-visible{border-color:var(--coral);background:rgba(253,91,74,.14);opacity:1!important}
+.stn:hover b,.stn:focus-visible b{opacity:1;transform:translate(-50%,0)}
 .stn:focus-visible{outline:none}
-@media (max-width:900px){.stn{padding:6px 11px 6px 9px;gap:7px}.stn b{font-size:.76rem}.stn .c{display:none}}
+@media (hover:none){.stn b{opacity:.85;transform:translate(-50%,0);font-size:.7rem;top:calc(100% + 6px)}}
+@media (max-width:900px){.stn{width:46px;height:46px}.stn svg{width:40px;height:40px}}
 /* mockup: drawn line-art */
 .dr{fill:none;stroke:var(--ice);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.7,0,.2,1)}
 .dr.k{stroke:var(--coral);stroke-width:1.8}
@@ -286,7 +289,7 @@ body:not(.gl-run) .stations{display:none}
 
 <main id="top">
 <section class="hero">
-  <nav class="stations" id="stations" aria-label="Pôles"><a class="stn" href="care.html" style="--i:0"><i></i><span class="c">01</span><b>Care</b></a><a class="stn" href="link.html" style="--i:1"><i></i><span class="c">02</span><b>Link</b></a><a class="stn" href="lab.html" style="--i:2"><i></i><span class="c">03</span><b>Lab</b></a><a class="stn" href="renew.html" style="--i:3"><i></i><span class="c">04</span><b>Renew</b></a><a class="stn" href="robotics.html" style="--i:4"><i></i><span class="c">05</span><b>Robotics</b></a></nav>
+  <nav class="stations" id="stations" aria-label="Pôles"><a class="stn" href="care.html" style="--i:0" aria-label="Atlantic Care"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M24 54 V44 a24 24 0 0 1 48 0 V54"/><path d="M17 50 h10 v20 h-10z"/><path d="M69 50 h10 v20 h-10z"/><path d="M74 70 q0 12 -18 12 h-4"/><circle cx="48" cy="82" r="3" class="k"/></svg><b>Atlantic Care</b></a><a class="stn" href="link.html" style="--i:1" aria-label="Atlantic Link"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="18" cy="48" r="6"/><circle cx="48" cy="18" r="6"/><circle cx="78" cy="48" r="6"/><circle cx="48" cy="78" r="6"/><path d="M24 48 H39 M57 48 H72 M48 24 V39 M48 57 V72"/><circle cx="48" cy="48" r="9" class="k"/></svg><b>Atlantic Link</b></a><a class="stn" href="lab.html" style="--i:2" aria-label="Atlantic Lab"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M12 20 h72 v56 h-72z"/><path d="M38 36 h20 v24 h-20z"/><path d="M42 36 v-6 M48 36 v-6 M54 36 v-6 M42 60 v6 M48 60 v6 M54 60 v6"/><path d="M12 32 h14 v12 h12 M58 48 h12 v16 h14"/><circle cx="70" cy="64" r="3" class="k"/></svg><b>Atlantic Lab</b></a><a class="stn" href="renew.html" style="--i:3" aria-label="Atlantic Renew"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M72 36 A28 28 0 1 0 76 56"/><path d="M73 22 v14 h-14"/><circle cx="48" cy="48" r="10" class="k"/><path d="M48 32 v6 M48 58 v6 M32 48 h6 M58 48 h6"/></svg><b>Atlantic Renew</b></a><a class="stn" href="robotics.html" style="--i:4" aria-label="Atlantic Robotics"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M26 82 h44"/><path d="M36 82 l5 -10 h14 l5 10"/><path d="M48 72 L34 44"/><path d="M34 44 L64 30"/><circle cx="48" cy="72" r="4"/><circle cx="34" cy="44" r="4"/><path d="M64 30 l9 -5 M64 30 l7 7"/><circle cx="64" cy="30" r="3" class="k"/></svg><b>Atlantic Robotics</b></a></nav>
   <svg class="fallback" viewBox="0 0 600 240" fill="none" aria-hidden="true"><path d="M0 200 C10 196 18 204 30 198 S48 190 58 199 S76 186 86 196 S100 186 110 188 C150 160 200 70 268 12 C286 8 288 40 281 90 S290 175 330 205 C360 210 390 196 420 192 L432 152 L447 236 L461 176 L472 198 L570 204" stroke="#F0F6F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="584" cy="204" r="9" stroke="#FD5B4A" stroke-width="4"/></svg>
   <h1 id="heroT" aria-label="De l’urgence à la maîtrise."><span class="hl hl-l" id="hlL" aria-hidden="true"><span id="l1">De l’urgence</span></span><span class="hl hl-r" id="hlR" aria-hidden="true"><span id="l2">à la maîtrise</span><span class="dot" id="hdot">.</span></span></h1>
   <div class="wrap hero-foot">
