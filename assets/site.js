@@ -48,7 +48,7 @@ if(sel&&q){[...sel.options].forEach(o=>{if(o.textContent.toLowerCase().includes(
 if(!RM){const cur=document.createElement('div');cur.className='curtain';document.body.appendChild(cur);
  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
-  if(u.pathname===location.pathname)return;e.preventDefault();document.documentElement.classList.add('leaving');setTimeout(()=>location.href=u.href,320)});
+  const np=s=>s.replace(/index\.html$/,'');if(np(u.pathname)===np(location.pathname))return;e.preventDefault();document.documentElement.classList.add('leaving');setTimeout(()=>location.href=u.href,320)});
  addEventListener('pageshow',()=>document.documentElement.classList.remove('leaving'))}
 
 /* ---------- motion ---------- */
