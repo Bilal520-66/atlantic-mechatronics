@@ -342,7 +342,7 @@ footer .fgrid{display:grid;align-items:start;grid-template-columns:minmax(0,1.4f
 
 .routes{width:100%;height:auto;display:block;overflow:visible;color:var(--ice)}
 .routes .acc{color:var(--coral)}
-.routes text{font-family:var(--f-m);font-size:12px;letter-spacing:.14em;fill:var(--mute);text-transform:uppercase}
+.routes text{stroke:none;font-family:var(--f-m);font-size:12px;letter-spacing:.14em;fill:var(--mute);text-transform:uppercase}
 
 .pcta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,4vw,52px);background:radial-gradient(700px circle at 0% 100%,rgba(253,91,74,.10),transparent 60%),var(--bg-2)}
 .pcta h2{font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:-.035em;line-height:1.05;max-width:22ch}
