@@ -1,19 +1,20 @@
 # Site Atlantic Mechatronics
 
-Page unique (`index.html`) : un bras robotisé en 3D dessine en temps réel la signature de la marque (la vague devient un signal et se termine sur la pastille corail), et le titre « De l’urgence à la maîtrise » apparaît en synchronisation avec le tracé.
+Site vitrine statique (GitHub Pages), en français et en anglais (bouton FR / EN, le choix est gardé d'une page à l'autre).
 
-## Ouvrir le site
-- Ouvrir `index.html` dans un vrai navigateur (Chrome, Safari, Edge, Firefox) avec une connexion internet : three.js et GSAP sont chargés depuis un CDN.
-- Les aperçus de fichiers (application Fichiers du téléphone, aperçu d’e-mail) n’exécutent pas JavaScript : le robot 3D n’y apparaît pas. Une version simplifiée s’affiche à la place (signature animée en CSS, titre et contenus).
+## Pages
+- `index.html` : accueil. Robot 3D qui dessine la signature, bandeau technologies, cinq pôles, méthode en quatre temps, équipes terrain, contrat de réparation, chiffres, secteurs, références (à compléter), contact, conclusion.
+- `care.html`, `link.html`, `lab.html`, `renew.html`, `robotics.html` : une page par pôle (illustration animée, interventions, livrable, secteurs, contact, pôle précédent / suivant). Le contrat de réparation complet est sur `lab.html#contrat`, la carte d'approvisionnement sur `renew.html`.
+- `mentions-legales.html` : mentions légales et confidentialité, à compléter.
 
-## Contenu
-- FR / EN (bouton en haut à droite)
-- Cinq pôles : Care, Link, Lab, Renew, Robotics
-- Contrat de réparation en 4 étapes, chiffres clés, secteurs, formulaire de contact
-- Coordonnées à compléter : `[email@…]` et `[Ville], Maroc`
-- Le formulaire n’envoie pas encore les messages (aucun service d’envoi branché)
+## À compléter (marqué « À COMPLÉTER » ou entre crochets sur le site)
+- Coordonnées : `[email@…]` et `[Ville], Maroc` dans le bloc contact de `index.html`
+- Références clients (3 emplacements dans `index.html`, section `#references`)
+- Mentions légales : raison sociale, RC, ICE, IF, contact, n° CNDP
+- Le formulaire n'envoie pas encore les messages (aucun service d'envoi branché)
 
 ## Technique
-- Un seul fichier HTML, logo intégré
-- three.js 0.149.0 (jsDelivr), GSAP 3.12.5 + ScrollTrigger (cdnjs)
-- Respecte `prefers-reduced-motion`
+- `assets/site.css` et `assets/site.js` sont partagés par toutes les pages ; `assets/logo.png` est le logo.
+- three.js 0.149.0 (jsDelivr) sur l'accueil seulement, GSAP 3.12.5 + ScrollTrigger (cdnjs) partout.
+- Sans WebGL ou sans JavaScript, une version simplifiée s'affiche (signature animée en CSS, textes lisibles).
+- Respecte `prefers-reduced-motion`.
