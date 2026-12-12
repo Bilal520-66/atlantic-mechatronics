@@ -394,3 +394,8 @@ footer .fgrid{display:grid;align-items:start;grid-template-columns:minmax(0,1.4f
   .pnav a+a{text-align:left;border-left:0;border-top:1px solid var(--line);padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* photos */
+.phero .ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.7) contrast(1.05)}
+.phero .ph-veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(1,26,51,.86) 38%,rgba(1,26,51,.5) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(1,26,51,0) 45%),linear-gradient(180deg,rgba(1,26,51,.7) 0%,rgba(1,26,51,0) 25%)}
+.sct .sp{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:20px;filter:saturate(.8);border:1px solid var(--line)}
+@media (max-width:900px){.sct .sp{max-height:240px}.phero .ph-bg{opacity:.32}}
