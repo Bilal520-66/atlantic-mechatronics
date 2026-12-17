@@ -12,6 +12,7 @@ try{if(localStorage.getItem('am-lang')==='en')AM.lang='en'}catch(e){}
 function setLang(l){AM.lang=l;document.documentElement.lang=l;
  $$('[data-en]').forEach(el=>{if(el.dataset.fr===undefined)el.dataset.fr=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.fr});
  $$('[data-ph-en]').forEach(el=>{if(el.dataset.phFr===undefined)el.dataset.phFr=el.placeholder;el.placeholder=l==='en'?el.dataset.phEn:el.dataset.phFr});
+ $$('[data-alt-en]').forEach(el=>{if(el.dataset.altFr===undefined)el.dataset.altFr=el.alt;el.alt=l==='en'?el.dataset.altEn:el.dataset.altFr});
  const t=document.querySelector('meta[name="title-en"]');if(t){if(!AM.titleFr)AM.titleFr=document.title;document.title=l==='en'?t.content:AM.titleFr}
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  try{localStorage.setItem('am-lang',l)}catch(e){}
